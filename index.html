@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scooby-Doo! Phantom of the Knight</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; aspect-ratio: 4 / 3; width: min(100vw, 133.333vh); }
+  #screen, #movie { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #screen { cursor: none; image-rendering: auto; }
+  #movie { display: none; background: #000; object-fit: contain; }
+  #splash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #c8e64b; font: bold 26px sans-serif; background: #000; cursor: pointer; text-align: center; gap: 14px; }
+  #splash small { color: #999; font: 15px sans-serif; max-width: 30em; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <canvas id="screen" width="640" height="480"></canvas>
+  <video id="movie" playsinline></video>
+  <div id="splash">Loading…</div>
+</div></div>
+<script src="assets/data.js"></script>
+<script src="assets/audio_manifest.js"></script>
+<script src="assets/lipsync.js"></script>
+<script src="assets/meta.js"></script>
+<script src="engine.js"></script>
+<script src="rooms.js"></script>
+<script src="castle.js"></script>
+<script src="drawbridge.js"></script>
+<script src="story.js"></script>
+<script>
+  const splash = document.getElementById("splash");
+  preloadAll().then(() => {
+    splash.innerHTML = "Click to start<small>Scooby-Doo! Phantom of the Knight: browser rebuild from your own disc's data. Click or press any key to skip movies.</small>";
+    splash.onclick = () => {
+      splash.remove(); Game.init();
+      const start = new URLSearchParams(location.search).get("room") || "ROOM_Title_Screen";
+      Game.goto(start);
+    };
+  });
+</script>
+</body>
+</html>
